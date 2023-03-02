@@ -22,46 +22,46 @@ Note: this configuration is just a reference, it may have secure issue when depl
 Launch all the OWT modules on device A, and configure region info in portal, webrtc-agent and webapp sample:
 Modify portal/portal.toml：
 
-regions = ["internal"]
+`regions = ["internal"]`
 Modify webrtc_agent/agent.toml:
 
-regions = ["internal"]
+`regions = ["internal"]`
 Modify apps/current_app/samplertcservice.js:
 
-var preference = {isp: 'isp', region: 'internal'};
+`var preference = {isp: 'isp', region: 'internal'};`
 2.4 Deployment on device B
 Launch portal, webrtc-agent and webapp sample with following configuration:
 Modify portal/portal.toml:
 
-[portal]
-ip_address = "10.232.2.4"
-port = 38080
-[capacity]
-regions = ["external"]
-[rabbit]
-host = "192.168.1.3"
-[mongo]
-dataBaseURL = "192.168.1.3/owtdb"
+`[portal]`
+`ip_address = "10.232.2.4"`
+`port = 38080`
+`[capacity]`
+`regions = ["external"]`
+`[rabbit]`
+`host = "192.168.1.3"`
+`[mongo]`
+`dataBaseURL = "192.168.1.3/owtdb"`
 Modify webrtc_agent/agent.toml:
 
-host = "192.168.1.3"
-[capacity]
-regions = ["external"]
-[rabbit]
-host = "192.168.1.3"
-[internal]
-ip_address = "192.168.1.5"
-[webrtc]
-network_interfaces = [{name = "eth0", replaced_ip_address = "10.232.2.4"}]
-minport = 20000
-maxport = 21000
+`host = "192.168.1.3"`
+`[capacity]`
+`regions = ["external"]`
+`[rabbit]`
+`host = "192.168.1.3"`
+`[internal]`
+`ip_address = "192.168.1.5"`
+`[webrtc]`
+`network_interfaces = [{name = "eth0", replaced_ip_address = "10.232.2.4"}]`
+`minport = 20000`
+`maxport = 21000`
 Modify apps/current_app/samplertcservice.js:
 
-app.post('/tokens', function(req, res) {
-  'use strict';
-  var room = req.body.room || sampleRoom,
-    user = req.body.user,
-    role = req.body.role;
+`app.post('/tokens', function(req, res) {`
+  `'use strict';`
+  `var room = req.body.room || sampleRoom,`
+    `user = req.body.user,`
+    `role = req.body.role;`
 
   //Note: The actual *ISP* and *region* information should be retrieved from the *req* object and filled in the following 'preference' data.
   var preference = {isp: 'isp', region: 'external'};
@@ -76,21 +76,21 @@ iceREST.API.init("sampleserviceid", "sampleservicekey", "https://192.168.1.3:300
 
 ......
 
-var cipher = require('./cipher');
-cipher.unlock(cipher.k, 'cert/.woogeen.keystore', function cb(err, obj) {
-  if (!err) {
-    spdy.createServer({
-      pfx: fs.readFileSync('cert/certificate.pfx'),
-      passphrase: obj.sample
-    }, app).listen(33004, (error) => {
-      if (error) {
-        console.log('Failed to setup secured server: ', error);
-        return process.exit(1);
-      }
-    });
-  }
-  if (err) {
-    console.error('Failed to setup secured server:', err);
-    return process.exit();
-  }
-});
+`var cipher = require('./cipher');`
+`cipher.unlock(cipher.k, 'cert/.woogeen.keystore', function cb(err, obj) {`
+  `if (!err) {`
+    `spdy.createServer({`
+      `pfx: fs.readFileSync('cert/certificate.pfx'),`
+      `passphrase: obj.sample`
+    `}, app).listen(33004, (error) => {`
+      `if (error) {`
+        `console.log('Failed to setup secured server: ', error);`
+        `return process.exit(1);`
+      `}`
+    `});`
+  `}`
+  `if (err) {`
+    `console.error('Failed to setup secured server:', err);`
+    `return process.exit();`
+  `}`
+`});`
